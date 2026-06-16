@@ -1,0 +1,224 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --gradient-start: #6366f1;
+    --gradient-end: #8b5cf6;
+  }
+
+  * {
+    @apply border-dark-border;
+  }
+
+  body {
+    @apply bg-dark-900 text-gray-100 font-sans antialiased;
+    background-image: 
+      radial-gradient(ellipse at 20% 20%, rgba(99, 102, 241, 0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, rgba(139, 92, 246, 0.06) 0%, transparent 50%);
+    min-height: 100vh;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-dark-900;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-primary-700 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-primary-600;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-dark-card border border-dark-border rounded-2xl;
+  }
+
+  .card-glass {
+    background: rgba(26, 26, 46, 0.8);
+    backdrop-filter: blur(20px);
+    @apply border border-white/10 rounded-2xl;
+  }
+
+  .btn-primary {
+    @apply bg-gradient-to-r from-primary-600 to-accent-500 text-white font-semibold px-6 py-2.5 rounded-xl
+           hover:from-primary-500 hover:to-accent-400 transition-all duration-200 
+           shadow-lg shadow-primary-900/30 hover:shadow-primary-800/40
+           hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100;
+  }
+
+  .btn-secondary {
+    @apply bg-dark-card border border-dark-border text-gray-300 font-medium px-6 py-2.5 rounded-xl
+           hover:bg-white/5 hover:border-primary-700/50 transition-all duration-200
+           hover:text-white active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply text-gray-400 hover:text-white font-medium px-4 py-2 rounded-xl
+           hover:bg-white/5 transition-all duration-200;
+  }
+
+  .input-field {
+    @apply w-full bg-dark-800 border border-dark-border rounded-xl px-4 py-3 text-gray-100
+           placeholder-gray-600 focus:outline-none focus:border-primary-600 focus:ring-1 
+           focus:ring-primary-600/30 transition-all duration-200;
+  }
+
+  .label {
+    @apply block text-sm font-medium text-gray-400 mb-1.5;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold;
+  }
+
+  .badge-primary {
+    @apply badge bg-primary-900/60 text-primary-300 border border-primary-700/30;
+  }
+
+  .badge-success {
+    @apply badge bg-emerald-900/50 text-emerald-300 border border-emerald-700/30;
+  }
+
+  .badge-warning {
+    @apply badge bg-amber-900/50 text-amber-300 border border-amber-700/30;
+  }
+
+  .badge-danger {
+    @apply badge bg-red-900/50 text-red-300 border border-red-700/30;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary-400 via-accent-400 to-primary-300 bg-clip-text text-transparent;
+  }
+
+  .section-title {
+    @apply text-2xl font-bold font-display gradient-text;
+  }
+
+  .stat-card {
+    @apply card p-5 hover:border-primary-700/50 transition-all duration-300 cursor-default;
+  }
+
+  .sidebar-link {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:text-white 
+           hover:bg-white/5 transition-all duration-200 font-medium text-sm;
+  }
+
+  .sidebar-link-active {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl text-white font-semibold text-sm
+           bg-gradient-to-r from-primary-600/20 to-accent-500/10 border border-primary-700/30;
+  }
+
+  .score-ring {
+    @apply relative inline-flex items-center justify-center;
+  }
+
+  .chat-bubble-user {
+    @apply ml-auto max-w-[80%] bg-gradient-to-r from-primary-700 to-accent-600 
+           text-white px-4 py-3 rounded-2xl rounded-tr-sm shadow-lg;
+  }
+
+  .chat-bubble-ai {
+    @apply mr-auto max-w-[85%] bg-dark-card border border-dark-border 
+           text-gray-200 px-4 py-3 rounded-2xl rounded-tl-sm;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6, #a78bfa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .glow-primary {
+    box-shadow: 0 0 30px rgba(99, 102, 241, 0.3);
+  }
+
+  .glow-accent {
+    box-shadow: 0 0 30px rgba(139, 92, 246, 0.3);
+  }
+
+  .shimmer {
+    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.05) 50%, transparent 100%);
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+}
+
+/* Custom animations */
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to { background-position: 200% 0; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+/* Progress bar */
+.progress-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(99, 102, 241, 0.15);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #6366f1, #8b5cf6);
+  transition: width 1s ease-out;
+}
+
+/* Score circle */
+.score-circle {
+  stroke-dasharray: 282.74;
+  stroke-dashoffset: 282.74;
+  transition: stroke-dashoffset 1.5s ease-out;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
+
+/* Chat messages */
+.chat-messages {
+  scrollbar-width: thin;
+  scrollbar-color: #3730a3 transparent;
+}
+
+/* Typing indicator */
+.typing-dot {
+  animation: typing 1.4s infinite;
+  border-radius: 50%;
+  width: 6px;
+  height: 6px;
+  background: #6366f1;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typing {
+  0%, 100% { transform: translateY(0); opacity: 0.4; }
+  50% { transform: translateY(-4px); opacity: 1; }
+}
