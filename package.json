@@ -2,6 +2,9 @@
   "name": "ai-resume-coach",
   "version": "1.0.0",
   "description": "AI Resume & Interview Coach - Full Stack SaaS Application",
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "dev:backend": "cd backend && npm run dev",
     "dev:frontend": "cd frontend && npm run dev",

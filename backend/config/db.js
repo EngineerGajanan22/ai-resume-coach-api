@@ -1,18 +1,42 @@
 const mongoose = require('mongoose');
 
+// Cache connection across serverless function invocations
+let cached = global.mongoose;
+
+if (!cached) {
+  cached = global.mongoose = { conn: null, promise: null };
+}
+
 const connectDB = async () => {
-  try {
-    const conn = await mongoose.connect(process.env.MONGODB_URI, {
-      useNewUrlParser: true,
-      useUnifiedTopology: true
+  if (cached.conn) {
+    return cached.conn;
+  }
+
+  if (!process.env.MONGODB_URI) {
+    throw new Error('MONGODB_URI is not defined in environment variables');
+  }
+
+  if (!cached.promise) {
+    const opts = {
+      bufferCommands: false,
+    };
+
+    cached.promise = mongoose.connect(process.env.MONGODB_URI, opts).then((mongooseInstance) => {
+      console.log(`✅ MongoDB Connected: ${mongooseInstance.connection.host}`);
+      return mongooseInstance;
     });
-    console.log(`✅ MongoDB Connected: ${conn.connection.host}`);
+  }
+
+  try {
+    cached.conn = await cached.promise;
   } catch (error) {
+    cached.promise = null;
     console.error(`❌ MongoDB connection error: ${error.message}`);
-    // Do NOT call process.exit() on Vercel — it crashes the serverless Lambda permanently.
-    // Throwing allows Express's global error handler to return a proper HTTP 500 response.
     throw error;
   }
+
+  return cached.conn;
 };
 
 module.exports = connectDB;
+

@@ -10,6 +10,8 @@ node_modules/
 dist/
 build/
 frontend/dist/
+.vercel
+*/.vercel
 
 # Upload storage
 backend/uploads/
